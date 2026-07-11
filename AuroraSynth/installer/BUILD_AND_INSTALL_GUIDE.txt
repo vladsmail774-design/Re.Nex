@@ -1,0 +1,96 @@
+===============================================================================
+AURORASYNTH BUILD AND INSTALLATION GUIDE
+===============================================================================
+
+This document explains how to build AuroraSynth and create the installer.
+
+PREREQUISITES:
+- Windows 10/11 x64
+- Visual Studio 2022 with C++ desktop development workload
+- CMake 3.24 or higher
+- Git
+- NSIS (Nullsoft Scriptable Install System) - for creating installer
+
+STEP 1: CLONE THE REPOSITORY
+-----------------------------
+Open Command Prompt or PowerShell and run:
+
+    cd C:\Projects
+    git clone https://github.com/yourusername/AuroraSynth.git
+    cd AuroraSynth
+    git submodule update --init --recursive
+
+STEP 2: BUILD WITH CMAKE
+-------------------------
+Option A - Using Visual Studio:
+
+1. Open Visual Studio 2022
+2. Click "Open a local folder" and select the AuroraSynth folder
+3. Wait for CMake configuration to complete
+4. Select build configuration (Release/x64)
+5. Build -> Build All
+
+Option B - Using Command Line:
+
+    cd C:\Projects\AuroraSynth
+    mkdir build
+    cd build
+    cmake .. -G "Visual Studio 17 2022" -A x64
+    cmake --build . --config Release
+
+STEP 3: CREATE THE INSTALLER
+-----------------------------
+After successful build, create the installer:
+
+Option A - Using GUI:
+1. Navigate to: AuroraSynth\installer
+2. Right-click on AuroraSynth_Installer_Simple.nsi
+3. Select "Compile NSIS Script" (if NSIS is installed with context menu)
+
+Option B - Using Command Line:
+
+    cd C:\Projects\AuroraSynth\installer
+    makensis -DBUILD_DIR="..\build" -DLICENSE_FILE="LICENSE.txt" AuroraSynth_Installer_Simple.nsi
+
+The installer will be created as: AuroraSynth_1.0.0_Setup.exe
+
+STEP 4: RUN THE INSTALLER
+--------------------------
+1. Double-click AuroraSynth_1.0.0_Setup.exe
+2. Follow the installation wizard:
+   - Click "Next" on the welcome screen
+   - Choose installation folder (default: C:\Program Files\AuroraSynth)
+   - Click "Install"
+   - Wait for installation to complete
+   - Click "Finish"
+
+STEP 5: USE IN YOUR DAW
+------------------------
+The VST3 plugin is installed to:
+    C:\Program Files\AuroraSynth\VST3\AuroraSynth.vst3
+
+Most DAWs (Cubase, Nuendo, Reaper, etc.) will automatically detect the plugin.
+If not, add the VST3 folder to your DAW's plugin search paths.
+
+TROUBLESHOOTING:
+----------------
+Q: CMake says JUCE submodule not found
+A: Run: git submodule update --init --recursive
+
+Q: Build fails with missing headers
+A: Make sure you have Visual Studio 2022 with C++ workload installed
+
+Q: Installer doesn't create files
+A: Make sure BUILD_DIR points to your actual build folder
+
+Q: Plugin not showing in DAW
+A: Rescan plugins in your DAW settings. Make sure VST3 path is correct.
+
+CONTACT:
+--------
+Website: https://aurorasynth.com
+Email: support@aurorasynth.com
+
+===============================================================================
+© 2024 Aurora Audio Technologies. All rights reserved.
+===============================================================================
